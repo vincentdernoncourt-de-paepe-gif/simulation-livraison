@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation de livraison</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#20242a;background:#f3f5f7}
+*{box-sizing:border-box}
+body{margin:0;padding:28px 14px}
+.wrap{max-width:560px;margin:auto}
+.card{background:#fff;border:1px solid #e2e6ea;border-radius:12px;padding:24px;box-shadow:0 4px 18px #17212b0d}
+.brand{font-size:27px;font-weight:800;letter-spacing:-1px;color:#d71920}
+.brand small{font-size:11px;display:block;color:#69717a;letter-spacing:1px;margin-top:3px}
+.tag{display:inline-block;background:#fff2df;color:#8a4c00;padding:6px 9px;border-radius:5px;font-size:12px;font-weight:bold;margin:22px 0 12px}
+h1{font-size:23px;margin:0 0 9px}
+p{line-height:1.5;color:#505963}
+.tracking{background:#f5f7f9;border-radius:8px;padding:12px;margin:16px 0;font-size:14px}
+.tracking b{display:block;color:#20242a;margin-top:4px}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 6px}
+input{width:100%;padding:12px;border:1px solid #cbd2d9;border-radius:6px;font-size:15px}
+button{width:100%;border:0;border-radius:6px;background:#d71920;color:#fff;padding:14px;font-weight:bold;font-size:15px;margin-top:20px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.fine{font-size:11px;color:#747d86;margin-top:15px}
+.hidden{display:none}
+.lesson{border-top:5px solid #1d7a50}
+.lesson h1{color:#176b46}
+.pill{display:inline-block;background:#e8f5ee;color:#176b46;border-radius:5px;padding:6px 9px;font-size:12px;font-weight:bold}
+.lesson li{margin:10px 0;line-height:1.45}
+.callout{background:#f2f6fb;border-radius:8px;padding:13px;margin-top:16px;font-size:14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:normal;line-height:1.45;margin-top:16px}
+.consent input{width:auto;margin-top:2px}
+.status{font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <!-- Étape de simulation : aucune coordonnée saisie ici n'est transmise. -->
+  <section class="card" id="formCard">
+    <div class="brand">Chronopost<small>SIMULATION DE LIVRAISON</small></div>
+    <span class="tag">AVIS DE LIVRAISON</span>
+    <h1>Confirmez vos informations de livraison</h1>
+    <p>Une information serait manquante pour finaliser la livraison de votre colis. Veuillez vérifier vos coordonnées ci-dessous.</p>
+    <div class="tracking">Numéro de suivi (fictif)<b>XX 123 456 789 FR</b></div>
+    <form id="demoForm" autocomplete="off">
+      <label for="fullname">Nom et prénom</label>
+      <input id="fullname" name="fullname" placeholder="Ex. Camille Martin" required>
+      <label for="email">Adresse e-mail</label>
+      <input id="email" name="email" type="email" placeholder="vous@exemple.fr" required>
+      <label for="phone">Numéro de téléphone</label>
+      <input id="phone" name="phone" type="tel" placeholder="06 00 00 00 00" required>
+      <label for="postcode">Code postal</label>
+      <input id="postcode" name="postcode" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Ex. 31000" required>
+      <button type="submit">Confirmer mes informations</button>
+    </form>
+    <p class="fine">Exercice de sensibilisation interne. Les informations saisies dans cette première étape ne sont pas envoyées ni enregistrées.</p>
+  </section>
+
+  <!-- Débrief : révélé après la tentative de soumission. -->
+  <section class="card lesson hidden" id="lesson" aria-live="polite">
+    <span class="pill">SIMULATION TERMINÉE</span>
+    <h1>Vous venez de faire face à une tentative de phishing simulée.</h1>
+    <p>Le formulaire imitait une demande de livraison. Dans une véritable arnaque, les informations saisies pourraient être exploitées pour :</p>
+    <ul>
+      <li><b>Nom et prénom :</b> personnaliser des messages frauduleux.</li>
+      <li><b>E-mail :</b> envoyer de faux avis de livraison, réinitialisations de compte ou factures.</li>
+      <li><b>Téléphone :</b> envoyer des SMS frauduleux ou passer des appels ciblés.</li>
+      <li><b>Code postal :</b> rendre le scénario plus crédible et affiner le ciblage.</li>
+    </ul>
+    <div class="callout"><b>Les bons réflexes</b><br>
+      Ne cliquez pas directement sur un lien inattendu. Vérifiez l'adresse exacte du site, retrouvez le suivi en passant par le site ou l'application officielle, et ne communiquez jamais de données bancaires depuis un lien reçu par SMS ou e-mail.
+    </div>
+    <p><b>À retenir :</b> plusieurs petites informations, mises ensemble, peuvent aider un fraudeur à construire une arnaque très convaincante.</p>
+
+    <div class="callout">
+      <b>Souhaitez-vous être recontacté pour un échange de prévention ?</b>
+      <p>Cette seconde étape est facultative et distincte de la simulation. Les coordonnées ci-dessous seront transmises à l'organisateur uniquement si vous cochez la case de consentement et validez le formulaire. Elles serviront exclusivement à organiser un échange de sensibilisation.</p>
+      <form id="contactForm">
+        <label for="contactName">Nom et prénom</label>
+        <input id="contactName" name="fullname" autocomplete="name" required>
+        <label for="contactEmail">Adresse e-mail</label>
+        <input id="contactEmail" name="email" type="email" autocomplete="email" required>
+        <label for="contactPhone">Numéro de téléphone (facultatif)</label>
+        <input id="contactPhone" name="phone" type="tel" autocomplete="tel">
+        <label for="contactPostcode">Code postal (facultatif)</label>
+        <input id="contactPostcode" name="postcode" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code">
+        <label class="consent">
+          <input type="checkbox" id="consent" required>
+          <span>J'accepte que ces coordonnées soient utilisées par l'organisateur pour me recontacter au sujet de cette action de prévention. Je peux retirer mon accord en contactant l'organisateur.</span>
+        </label>
+        <button type="submit" id="sendContact">Envoyer mes coordonnées</button>
+        <p class="status" id="contactStatus" role="status"></p>
+      </form>
+    </div>
+    <button type="button" id="restart">Revoir la simulation</button>
+  </section>
+</main>
+
+<script>
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxv0cCh9zlY3v0w_CMOjfDKQ8k3b-GE-TlOII3mSASNNuyRHEfoIURiWWkubYMFtmaJ/exec";
+
+function envoyerEvenement(action) {
+  const data = new URLSearchParams();
+  data.append("action", action);
+  data.append("participant", "simulation");
+  return fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: data
+  }).catch(error => console.error("Erreur d'envoi de l'événement :", error));
+}
+
+envoyerEvenement("page_ouverte");
+
+const demoForm = document.getElementById("demoForm");
+demoForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  // On journalise uniquement le fait que le formulaire de simulation a été soumis.
+  // Les valeurs saisies sur la fausse page ne quittent jamais le navigateur.
+  await envoyerEvenement("simulation_soumise");
+
+  document.getElementById("formCard").classList.add("hidden");
+  document.getElementById("lesson").classList.remove("hidden");
+  window.scrollTo({top: 0, behavior: "smooth"});
+});
+
+const contactForm = document.getElementById("contactForm");
+contactForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("sendContact");
+  const status = document.getElementById("contactStatus");
+  if (!document.getElementById("consent").checked) return;
+
+  button.disabled = true;
+  status.textContent = "Envoi en cours…";
+
+  const data = new URLSearchParams();
+  data.append("action", "contact_consent");
+  data.append("consent", "yes");
+  data.append("fullname", document.getElementById("contactName").value.trim());
+  data.append("email", document.getElementById("contactEmail").value.trim());
+  data.append("phone", document.getElementById("contactPhone").value.trim());
+  data.append("postcode", document.getElementById("contactPostcode").value.trim());
+
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: data
+    });
+    status.textContent = "Demande envoyée. L'envoi a été lancé ; l'affichage du navigateur ne permet pas de confirmer la réception dans le tableur.";
+    contactForm.reset();
+  } catch (error) {
+    status.textContent = "L'envoi a échoué. Merci de réessayer ou de contacter l'organisateur.";
+    console.error(error);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById("restart").addEventListener("click", () => {
+  document.getElementById("lesson").classList.add("hidden");
+  document.getElementById("formCard").classList.remove("hidden");
+  demoForm.reset();
+  window.scrollTo({top: 0, behavior: "smooth"});
+});
+</script>
+</body>
+</html>
